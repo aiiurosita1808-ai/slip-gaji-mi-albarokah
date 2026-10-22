@@ -11,7 +11,7 @@ export function formatSalarySlipMessage(slip: SalarySlip): string {
   ];
 
   if (slip.insentifTusasTambahan) {
-    penerimaanLines.push(`• Insentif Tusas Tambahan: ${formatRupiah(slip.insentifTusasTambahan)}`);
+    penerimaanLines.push(`• Insentif Tugas Tambahan: ${formatRupiah(slip.insentifTusasTambahan)}`);
   }
   if (slip.insentifEskul) {
     penerimaanLines.push(`• Insentif Eskul: ${formatRupiah(slip.insentifEskul)}`);

@@ -44,6 +44,7 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
   const [insentifWalas, setInsentifWalas] = useState<number>(0);
   const [insentifKinerjaTahunan, setInsentifKinerjaTahunan] = useState<number>(0);
   const [insentifKinerjaBulanan, setInsentifKinerjaBulanan] = useState<number>(0);
+  const [insentifTusasTambahan, setInsentifTusasTambahan] = useState<number>(0);
   const [tunjanganMasaKerja, setTunjanganMasaKerja] = useState<number>(0);
   const [tunjanganPendidikan, setTunjanganPendidikan] = useState<number>(0);
   const [tunjanganBPJS, setTunjanganBPJS] = useState<number>(0);
@@ -57,8 +58,8 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
   [teachers, selectedTeacherId]);
 
   const totalPenerimaan = useMemo(() => {
-    return baseSalary + bebanJTM + insentifWalas + insentifKinerjaTahunan + insentifKinerjaBulanan + tunjanganMasaKerja + tunjanganPendidikan + tunjanganBPJS + tunjanganQurban;
-  }, [baseSalary, bebanJTM, insentifWalas, insentifKinerjaTahunan, insentifKinerjaBulanan, tunjanganMasaKerja, tunjanganPendidikan, tunjanganBPJS, tunjanganQurban]);
+    return baseSalary + bebanJTM + insentifWalas + insentifKinerjaTahunan + insentifKinerjaBulanan + insentifTusasTambahan + tunjanganMasaKerja + tunjanganPendidikan + tunjanganBPJS + tunjanganQurban;
+  }, [baseSalary, bebanJTM, insentifWalas, insentifKinerjaTahunan, insentifKinerjaBulanan, insentifTusasTambahan, tunjanganMasaKerja, tunjanganPendidikan, tunjanganBPJS, tunjanganQurban]);
 
   const totalPotongan = useMemo(() => {
     return potonganBPJSKetenagakerjaan + potonganQurban;
@@ -83,6 +84,7 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
       setInsentifWalas(t.insentifWalas || 0);
       setInsentifKinerjaTahunan(t.insentifKinerjaTahunan || 0);
       setInsentifKinerjaBulanan(t.insentifKinerjaBulanan || 0);
+      setInsentifTusasTambahan(t.insentifTusasTambahan || 0);
       setTunjanganMasaKerja(t.tunjanganMasaKerja || 0);
       setTunjanganPendidikan(t.tunjanganPendidikan || 0);
       setTunjanganBPJS(t.tunjanganBPJS || 0);
@@ -127,6 +129,7 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
       insentifWalas,
       insentifKinerjaTahunan,
       insentifKinerjaBulanan,
+      insentifTusasTambahan,
       tunjanganMasaKerja,
       tunjanganPendidikan,
       tunjanganBPJS,
@@ -176,6 +179,7 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
       // Generate Slip Data automatically based on standard config
       const slipTTotalP = (teacher.baseSalary || 0) + (teacher.bebanJTM || 0) + (teacher.insentifWalas || 0) + 
                           (teacher.insentifKinerjaTahunan || 0) + (teacher.insentifKinerjaBulanan || 0) + 
+                          (teacher.insentifTusasTambahan || 0) +
                           (teacher.tunjanganMasaKerja || 0) + (teacher.tunjanganPendidikan || 0) + 
                           (teacher.tunjanganBPJS || 0) + (teacher.tunjanganQurban || 0);
       
@@ -196,6 +200,7 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
         insentifWalas: teacher.insentifWalas || 0,
         insentifKinerjaTahunan: teacher.insentifKinerjaTahunan || 0,
         insentifKinerjaBulanan: teacher.insentifKinerjaBulanan || 0,
+        insentifTusasTambahan: teacher.insentifTusasTambahan || 0,
         tunjanganMasaKerja: teacher.tunjanganMasaKerja || 0,
         tunjanganPendidikan: teacher.tunjanganPendidikan || 0,
         tunjanganBPJS: teacher.tunjanganBPJS || 0,
@@ -640,6 +645,16 @@ export function SalarySlipsView({ teachers, slips, onAddSlip, onDeleteSlip, sett
                               value={insentifKinerjaBulanan}
                               onChange={(e) => setInsentifKinerjaBulanan(Number(e.target.value))}
                               className="w-32 px-2 py-1 border border-slate-300 rounded text-right bg-white focus:outline-emerald-500"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-slate-700 font-medium text-emerald-800">Insentif Tugas Tambahan</span>
+                            <input
+                              type="number"
+                              value={insentifTusasTambahan}
+                              onChange={(e) => setInsentifTusasTambahan(Number(e.target.value))}
+                              className="w-32 px-2 py-1 border border-emerald-300 rounded text-right bg-white focus:outline-emerald-500 font-medium"
                             />
                           </div>
 

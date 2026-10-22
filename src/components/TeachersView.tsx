@@ -476,7 +476,7 @@ export function TeachersView({ teachers, onAddTeacher, onUpdateTeacher, onDelete
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-medium text-slate-700">Insentif Tusas Tambahan</label>
+                      <label className="text-xs font-medium text-slate-700">Insentif Tugas Tambahan</label>
                       <input
                         name="insentifTusasTambahan"
                         type="number"

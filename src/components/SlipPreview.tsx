@@ -643,7 +643,7 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
 
               {Boolean(slip.insentifTusasTambahan) && (
                 <div className="slip-item-row flex justify-between items-center">
-                  <span className="slip-item-name text-[#1e293b]">Insentif Tusas Tambahan</span>
+                  <span className="slip-item-name text-[#1e293b]">Insentif Tugas Tambahan</span>
                   <div className="slip-item-right flex items-center gap-1 font-mono text-[#0f172a]">
                     <span>Rp</span>
                     <span className="slip-item-underline border-b border-[#1e293b] min-w-[110px] text-right pb-0.5 font-semibold">

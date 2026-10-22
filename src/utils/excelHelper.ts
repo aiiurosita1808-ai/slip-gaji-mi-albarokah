@@ -149,7 +149,12 @@ export const parseExcelFile = (file: File): Promise<Omit<Teacher, 'id'>[]> => {
             const insentifWalas = parseNumber(row['INSENTIF WALAS'] || row['Insentif Walas']);
             const insentifKinerjaTahunan = parseNumber(row['INSENTIF KINERJA TH SBLMNYA'] || row['Insentif Kinerja Tahunan']);
             const insentifKinerjaBulanan = parseNumber(row['INSENTIF BULANAN'] || row['Insentif Bulanan']);
-            const insentifTusasTambahan = parseNumber(row['INSENTIF TUSAS TAMBAHAN'] || row['Insentif Tusas Tambahan']);
+            const insentifTusasTambahan = parseNumber(
+              row['INSENTIF TUGAS TAMBAHAN'] || 
+              row['Insentif Tugas Tambahan'] || 
+              row['INSENTIF TUSAS TAMBAHAN'] || 
+              row['Insentif Tusas Tambahan']
+            );
             const insentifEskul = parseNumber(row['INSENTIF KEGIATAN ESKUL'] || row['Insentif Kegiatan Eskul']);
 
             const tunjanganMasaKerja = parseNumber(row['TUNJANGAN MASA KERJA'] || row['Tunjangan Masa Kerja']);
@@ -210,7 +215,7 @@ export const exportSlipsToExcel = (slips: SalarySlip[], month: string, year: num
     'INSENTIF WALAS': slip.insentifWalas,
     'INSENTIF KINERJA TH SBLMNYA': slip.insentifKinerjaTahunan,
     'INSENTIF BULANAN': slip.insentifKinerjaBulanan,
-    'INSENTIF TUSAS TAMBAHAN': slip.insentifTusasTambahan || 0,
+    'INSENTIF TUGAS TAMBAHAN': slip.insentifTusasTambahan || 0,
     'INSENTIF KEGIATAN ESKUL': slip.insentifEskul || 0,
     'JUMLAH PENERIMAAN': slip.totalPenerimaan,
     'BPJS KETENAGAKERJAAN': slip.potonganBPJSKetenagakerjaan,
