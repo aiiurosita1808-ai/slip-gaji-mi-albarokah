@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Teacher, SalarySlip, SchoolSettings } from '../types';
 import { formatRupiah } from '../utils';
 import { Printer, ArrowLeft, Download, Image as ImageIcon, Loader2, Send, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -19,6 +19,11 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
   const [isDownloadingPng, setIsDownloadingPng] = useState(false);
   const [isSendingWa, setIsSendingWa] = useState(false);
   const [waStatus, setWaStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [manualNote, setManualNote] = useState<string>(slip.notes || '');
+
+  useEffect(() => {
+    setManualNote(slip.notes || '');
+  }, [slip.id, slip.notes]);
 
   const phone = teacher?.phone || slip.teacherPhone || '';
   const token = settings?.fonnteToken || '';
@@ -89,6 +94,15 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
             clonedSlip.style.maxWidth = '800px';
             clonedSlip.style.backgroundColor = '#ffffff';
             clonedSlip.style.fontFamily = 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          }
+
+          const editorEl = clonedDoc.getElementById('slip-note-editor');
+          if (editorEl) {
+            editorEl.style.setProperty('display', 'none', 'important');
+          }
+          const exportEl = clonedDoc.getElementById('slip-note-export');
+          if (exportEl) {
+            exportEl.style.setProperty('display', manualNote.trim() ? 'block' : 'none', 'important');
           }
 
           try {
@@ -164,6 +178,15 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
             clonedSlip.style.maxWidth = '800px';
             clonedSlip.style.backgroundColor = '#ffffff';
             clonedSlip.style.fontFamily = 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          }
+
+          const editorEl = clonedDoc.getElementById('slip-note-editor');
+          if (editorEl) {
+            editorEl.style.setProperty('display', 'none', 'important');
+          }
+          const exportEl = clonedDoc.getElementById('slip-note-export');
+          if (exportEl) {
+            exportEl.style.setProperty('display', manualNote.trim() ? 'block' : 'none', 'important');
           }
         }
       });
@@ -468,12 +491,46 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
               .slip-signature-wrapper {
                 margin-top: 36px !important;
                 display: flex !important;
-                justify-content: flex-end !important;
+                justify-content: space-between !important;
+                align-items: flex-start !important;
+                gap: 32px !important;
+              }
+              .slip-keterangan-box {
+                flex: 1 !important;
+                max-width: 430px !important;
+              }
+              .slip-keterangan-label {
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                color: #1e293b !important;
+                margin-bottom: 6px !important;
+              }
+              .slip-keterangan-card {
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                padding: 10px 12px !important;
+                background-color: #f8fafc !important;
+                font-size: 13px !important;
+                line-height: 1.5 !important;
+                color: #1e293b !important;
+                white-space: pre-wrap !important;
+                word-break: break-word !important;
+                min-height: 68px !important;
+              }
+              @media print {
+                #slip-note-editor {
+                  display: none !important;
+                }
+                #slip-note-export {
+                  display: block !important;
+                }
               }
               .slip-signature-box {
                 text-align: center !important;
                 width: 250px !important;
                 min-width: 250px !important;
+                flex-shrink: 0 !important;
+                margin-left: auto !important;
               }
               .slip-signature-canvas {
                 position: relative !important;
@@ -514,14 +571,6 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
                 text-decoration: underline !important;
                 text-underline-offset: 4px !important;
                 margin-top: 6px !important;
-              }
-              .slip-notes-footer {
-                margin-top: 24px !important;
-                padding-top: 12px !important;
-                border-top: 1px solid #e2e8f0 !important;
-                font-size: 12px !important;
-                color: #64748b !important;
-                font-style: italic !important;
               }
             `}</style>
           
@@ -766,14 +815,80 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
           </div>
         </div>
 
-        {/* Signature Section */}
+        {/* Bottom Section: Keterangan (Left) & Signature (Right) */}
         <div 
-          className="slip-signature-wrapper mt-12 flex justify-end"
-          style={{ marginTop: '36px', display: 'flex', justifyContent: 'flex-end' }}
+          className="slip-signature-wrapper mt-12 flex justify-between items-start gap-8"
+          style={{ marginTop: '36px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '32px' }}
         >
+          {/* Keterangan Umum (Left) */}
+          <div 
+            className="slip-keterangan-box flex-1 max-w-[430px]"
+            style={{ flex: 1, maxWidth: '430px' }}
+          >
+            {/* Interactive Editor for Admin (hidden when printing / exporting PDF & PNG) */}
+            {!isPublic && (
+              <div id="slip-note-editor" className="print:hidden">
+                <div className="flex items-center justify-between mb-1.5">
+                  <label htmlFor="manual-slip-note" className="text-xs font-bold text-[#1e293b]">
+                    Keterangan <span className="font-normal text-[#64748b]">(opsional, khusus cetak/PDF)</span>
+                  </label>
+                  {manualNote && (
+                    <button
+                      type="button"
+                      onClick={() => setManualNote('')}
+                      className="text-[11px] text-[#64748b] hover:text-[#dc2626] underline"
+                    >
+                      Kosongkan
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  id="manual-slip-note"
+                  value={manualNote}
+                  onChange={(e) => setManualNote(e.target.value)}
+                  rows={4}
+                  placeholder="Ketik keterangan sementara di sini sebelum Cetak atau Download PDF..."
+                  className="w-full px-3 py-2 text-xs text-[#0f172a] bg-[#f8fafc] border border-dashed border-[#cbd5e1] rounded-lg focus:outline-none focus:border-[#059669] focus:bg-white resize-none leading-relaxed"
+                />
+              </div>
+            )}
+
+            {/* Printable / Exportable Keterangan Box (shown on print/PDF/PNG & Public view if non-empty) */}
+            {manualNote.trim() && (
+              <div
+                id="slip-note-export"
+                className={isPublic ? 'block' : 'hidden print:block'}
+              >
+                <div
+                  className="slip-keterangan-label"
+                  style={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', marginBottom: '6px' }}
+                >
+                  Keterangan :
+                </div>
+                <div
+                  className="slip-keterangan-card"
+                  style={{
+                    border: '1px solid #cbd5e1',
+                    borderRadius: '6px',
+                    padding: '10px 12px',
+                    backgroundColor: '#f8fafc',
+                    fontSize: '13px',
+                    lineHeight: '1.5',
+                    color: '#1e293b',
+                    whiteSpace: 'pre-wrap',
+                    wordBreak: 'break-word',
+                    minHeight: '68px'
+                  }}
+                >
+                  {manualNote}
+                </div>
+              </div>
+            )}
+          </div>
+
           <div 
             className="slip-signature-box text-center min-w-[220px]"
-            style={{ textAlign: 'center', width: '250px', minWidth: '250px' }}
+            style={{ textAlign: 'center', width: '250px', minWidth: '250px', flexShrink: 0, marginLeft: 'auto' }}
           >
             <p 
               className="mb-1 text-[#475569] text-sm"
@@ -862,12 +977,6 @@ export function SlipPreview({ slip, teacher, settings, onBack, isPublic }: SlipP
             </p>
           </div>
         </div>
-
-        {slip.notes && (
-          <div className="slip-notes-footer mt-6 pt-3 border-t border-[#e2e8f0] text-xs text-[#64748b] italic">
-            Catatan: {slip.notes}
-          </div>
-        )}
 
       </div>
         </div>
